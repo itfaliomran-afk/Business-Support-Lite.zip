@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Business Support</title>
+<meta name="theme-color" content="#2748F0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F3F9;--sf:#fff;--ink:#0E1A2F;--mu:#5C6880;--ln:#E1E5F0;--pr:#2748F0;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1220;--sf:#131C2F;--ink:#EAF0FF;--mu:#97A3BD;--ln:#243049;--pr:#6F8BFF;--on:#0B1220}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);padding:12px 16px}
+.hd{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px;min-height:40px}
+.hd h2{font-size:1.1rem}
+#bk{border:0;background:var(--sf);color:var(--ink);width:40px;height:40px;border-radius:14px;font-size:1.1rem;cursor:pointer}
+main{max-width:720px;margin:auto;padding:4px 16px 40px}
+a{color:var(--pr)}
+.hero{background:#14233F;color:#fff;border-radius:28px;padding:22px 20px;margin-bottom:16px}
+.hero h1{font-size:1.5rem;line-height:1.3}
+.hero p{opacity:.75;margin:2px 0 16px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st div{background:rgba(255,255,255,.09);border-radius:16px;padding:10px}
+.st b{display:block;font-size:1.05rem}
+.st span{font-size:.78rem;opacity:.75}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{--c:#2748F0;display:flex;flex-direction:column;gap:4px;padding:16px;min-height:140px;border-radius:24px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 13%,var(--sf));border:1px solid color-mix(in srgb,var(--c) 24%,transparent)}
+.tile i{font-style:normal;font-size:1.6rem;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);margin-bottom:auto}
+.tile b{font-size:1.08rem}
+.tile span{font-size:.8rem;color:var(--mu);line-height:1.4}
+.tile:active{transform:scale(.98)}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px;margin-top:12px}
+.c p{white-space:pre-line}
+.c h4{font-size:.85rem;color:var(--mu);font-weight:500;margin-bottom:4px}
+label{display:block;margin:14px 0 6px;font-weight:500;font-size:.92rem}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px}
+input:focus,textarea:focus,select:focus,button:focus-visible,.tile:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 label{margin-top:10px}
+.b{display:inline-block;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;background:var(--pr);color:var(--on);cursor:pointer;margin-top:12px;text-align:center}
+.b.big{width:100%;padding:15px}
+.b.gh{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+.b:disabled{opacity:.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
+.chips button.on{background:var(--pr);color:var(--on);border-color:var(--pr)}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ac button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer}
+.rw{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv span{display:block;font-size:.78rem;color:var(--mu)}
+.kv b{font-size:1.1rem}
+.neg{color:#E5484D}
+.tot b{font-size:1.6rem;display:block}
+.tot span,.em,.hint{color:var(--mu);font-size:.88rem}
+.em{text-align:center;padding:28px 8px}
+.nt{display:block;background:color-mix(in srgb,var(--pr) 10%,var(--sf));border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--mu);margin:12px 0 0}
+.tag{display:inline-block;font-size:.78rem;background:var(--bg);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+#sh{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+#sh[hidden]{display:none}
+.sw{flex:1;background:rgba(8,14,28,.5)}
+.sb{background:var(--bg);padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:auto;border-radius:24px 24px 0 0}
+#t{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90%;background:#14233F;color:#fff;border-radius:14px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#t.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd"><button id="bk" onclick="location.hash=''" aria-label="رجوع" hidden>›</button><h2 id="ttl"></h2></div></header>
+<main id="v"></main>
+<div id="sh" hidden></div>
+<div id="t" role="status"></div>
+<script>
+const K="bsl_v1",D={n:"",ph:"",tp:"",tone:"ودّي",dia:"عربية مبسطة",cur:"",ep:"",tk:"",it:[],db:[],od:[]};
+let S,OUT=[],tt;
+try{S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=Object.assign({},D)}
+const $=s=>document.querySelector(s);
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("تعذر الحفظ في هذا المتصفح")}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{v=parseFloat(String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));return isNaN(v)?0:v};
+const fm=v=>v.toLocaleString("en-US",{maximumFractionDigits:2})+(S.cur?" "+S.cur:"");
+const dg=s=>String(s||"").replace(/\D/g,"");
+function toast(m){const t=$("#t");t.textContent=m;t.className="show";clearTimeout(tt);tt=setTimeout(()=>t.className="",2600)}
+function cp(t){const f=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("تم النسخ")}catch(e){toast("تعذر النسخ")}a.remove()};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast("تم النسخ"),f):f()}
+function wa(ph,m){window.open("https://wa.me/"+dg(ph)+"?text="+encodeURIComponent(m),"_blank","noopener")}
+function busy(b,on){b.dataset.t=b.dataset.t||b.textContent;b.disabled=on;b.textContent=on?"جارٍ الكتابة…":b.dataset.t}
+async function ai(task,u){
+  if(!S.ep)return null;
+  const sys="أنت مساعد مبيعات وتسويق لمتجر «"+(S.n||"المتجر")+"»"+(S.tp?" ("+S.tp+")":"")+". اكتب بـ"+S.dia+" وبنبرة "+S.tone+". كن مختصراً وعملياً، ولا تخترع أسعاراً أو عروضاً أو وعوداً غير مذكورة. الأصناف (اسم/سعر/كمية): "+(S.it.slice(0,25).map(x=>x.n+"/"+x.p+"/"+x.q).join("، ")||"غير محددة");
+  const r=await fetch(S.ep,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},S.tk?{Authorization:"Bearer "+S.tk}:{}),body:JSON.stringify({task,system:sys,prompt:u})});
+  if(!r.ok)throw 0;const d=await r.json();return d.text||null}
+const nt=()=>S.ep?"":'<p class="nt">وضع تجريبي: ردود وقوالب جاهزة بدون ذكاء اصطناعي. اربط الخدمة من <a href="#/settings">الإعدادات</a>.</p>';
+const cards=(a,ph,h)=>a.map((x,i)=>'<div class="c">'+(h?'<span class="tag">'+esc(h[i])+'</span>':'')+'<p>'+esc(x)+'</p><div class="ac"><button onclick="cp(OUT['+i+'])">نسخ</button><button onclick="wa(\''+dg(ph)+'\',OUT['+i+'])">إرسال واتساب</button></div></div>').join("");
+const sp=t=>t.split(/\n\s*-{3,}\s*\n?/).map(x=>x.trim()).filter(Boolean);
+
+/* الشاشات */
+const TL={"":"الرئيسية",replies:"الردود الذكية",content:"خطة المحتوى",price:"مستشار التسعير",debts:"التحصيل",orders:"الطلبات",settings:"الإعدادات"};
+const SV=[["replies","💬","ردود ذكية","اكتب رداً على أي رسالة عميل","#2748F0"],["content","📣","محتوى","خطة منشورات لأسبوع كامل","#E4572E"],["price","🏷️","تسعير","سعر وهامش ونقطة تعادل","#0F9F7E"],["debts","📒","تحصيل","تذكير العملاء بالمستحقات","#D98E04"],["orders","🚚","الطلبات","تابع طلبات واتساب","#7C4DFF"],["settings","⚙️","إعداداتي","المتجر والاستيراد والذكاء الاصطناعي","#4B5B78"]];
+function home(){
+  const d=S.db.reduce((a,x)=>a+num(x.a),0),o=S.od.filter(x=>x.s<3).length,l=S.it.filter(x=>num(x.q)<=num(x.mq)).length;
+  return '<section class="hero"><h1>'+(S.n?"أهلاً، "+esc(S.n):"أهلاً بك")+'</h1><p>ماذا تريد أن تنجز اليوم؟</p><div class="st"><div><b>'+fm(d)+'</b><span>ديون مستحقة</span></div><div><b>'+o+'</b><span>طلبات مفتوحة</span></div><div><b>'+l+'</b><span>أصناف تنفد</span></div></div></section><div class="grid">'+
+  SV.map(x=>'<a class="tile" href="#/'+x[0]+'" style="--c:'+x[4]+'"><i>'+x[1]+'</i><b>'+x[2]+'</b><span>'+x[3]+'</span></a>').join("")+'</div>'+(S.n?"":'<p class="nt">ابدأ بإضافة اسم متجرك ورقمك من <a href="#/settings">الإعدادات</a>.</p>')}
+
+const TN=["ودّي","رسمي","مختصر","مقنع"];
+function tn(b){S.tone=b.textContent;sv();document.querySelectorAll("#tn button").forEach(x=>x.classList.toggle("on",x===b))}
+function rep(){return nt()+'<label for="msg">رسالة العميل</label><textarea id="msg" rows="4" placeholder="الصق هنا ما كتبه العميل"></textarea><label>النبرة</label><div class="chips" id="tn">'+TN.map(x=>'<button type="button" class="'+(x==S.tone?"on":"")+'" onclick="tn(this)">'+x+'</button>').join("")+'</div><button class="b big" onclick="doReply(this)">اكتب الرد</button><div id="out"></div>'}
+function localReply(m){
+  const s=S.n||"متجرنا",it=S.it.find(x=>x.n&&m.includes(x.n)),g="أهلاً وسهلاً بك في "+s+" 🌷\n";let a;
+  if(/سعر|بكم|كم/.test(m))a=it?g+it.n+" بسعر "+fm(num(it.p))+(num(it.q)>0?" ومتوفر الآن.":" وسيتوفر قريباً.")+" هل أجهّز لك الطلب؟":g+"يسعدنا إخبارك بالسعر، أي صنف تقصد بالتحديد؟";
+  else if(/توصيل|موقع|عنوان|وين/.test(m))a=g+"سأؤكد لك تفاصيل التوصيل وتكلفته حسب منطقتك. ما اسم منطقتك؟";
+  else if(/غالي|خصم|تخفيض/.test(m))a=g+"نقدّر ملاحظتك، ونحرص أن تكون الجودة مناسبة للسعر. ما الميزانية التي تفضلها لأقترح عليك الأنسب؟";
+  else if(/مشكلة|شكوى|تأخر|تالف|خطأ/.test(m))a="نعتذر عن هذه التجربة 🙏 يهمنا حلّ الأمر فوراً. أرسل لي رقم الطلب وصورة للمشكلة إن وجدت وسأتابعها بنفسي.";
+  else a=g+"كيف أقدر أساعدك؟ أخبرني بما تبحث عنه وسأوافيك بالتفاصيل.";
+  return [a,"شكراً لتواصلك مع "+s+" 🙏 استلمنا رسالتك وسنرد عليك بالتفاصيل خلال دقائق."]}
+async function doReply(b){
+  const m=$("#msg").value.trim();if(!m)return toast("الصق رسالة العميل أولاً");
+  busy(b,1);let t=null;
+  try{t=await ai("اكتب 3 ردود مختلفة وقصيرة على رسالة العميل. افصل بين كل رد والآخر بسطر فيه --- فقط",m)}catch(e){toast("تعذر الاتصال بالذكاء الاصطناعي، عُرض رد جاهز")}
+  OUT=t?sp(t):localReply(m);busy(b,0);$("#out").innerHTML=cards(OUT,"")}
+
+function cont(){return nt()+'<div class="c"><p>يجهّز لك 7 منشورات جاهزة للنسخ'+(S.it.length?" مبنية على أصنافك.":". استورد أصنافك من الإعدادات لتصبح أدق.")+'</p><button class="b big" onclick="doPlan(this)">اقترح خطة الأسبوع</button></div><div id="out"></div>'}
+function localPlan(){
+  const k=["صورة","فيديو قصير","ستوري","نص","صورة","ستوري","فيديو قصير"],s=S.n||"متجرنا",
+  its=S.it.filter(x=>num(x.q)>0),n=i=>its.length?its[i%its.length].n:"منتجاتنا",
+  c=S.ph?" اطلب عبر واتساب: "+S.ph:" اطلب عبر الرسائل الخاصة.",
+  T=[i=>"أهلاً بكم في "+s+" 🌿 يسعدنا أن نخدمكم كل يوم. ما أول شيء تبحثون عنه عندنا؟",i=>"وصل إلى "+s+" ومتوفر الآن: "+n(i)+(its.length?" بسعر "+fm(num(its[i%its.length].p)):"")+"."+c,i=>"سؤال اليوم: ما المنتج الذي تتمنون أن نوفره في "+s+"؟ اكتبوا لنا 👇",i=>"لماذا يختارنا عملاؤنا؟ [اكتب سبباً حقيقياً من تجربتك]. نشكر ثقتكم في "+s+" 🤍",i=>"اختيارنا لهذا اليوم: "+n(i)+". جرّبوه وأخبرونا برأيكم."+c,i=>"كواليس "+s+": [صوّر لحظة تجهيز طلب أو ترتيب رف]. خلف كل طلب اهتمام بالتفاصيل 🙌",i=>"عرض نهاية الأسبوع: [اكتب العرض الحقيقي وتاريخ انتهائه] على "+n(i)+"."+c];
+  return{a:T.map((f,i)=>f(i)),h:k.map((x,i)=>"اليوم "+(i+1)+" · "+x)}}
+async function doPlan(b){
+  busy(b,1);let t=null;
+  try{t=await ai("اكتب خطة منشورات لـ 7 أيام. كل منشور نص جاهز للنشر وقصير، ويبدأ بسطر يحدد نوعه (صورة أو فيديو أو ستوري) ثم النص. أعطِ الأولوية للأصناف المتوفرة. افصل بين المنشورات بسطر فيه --- فقط","خطة منشورات للأسبوع القادم")}catch(e){toast("تعذر الاتصال بالذكاء الاصطناعي، عُرضت خطة جاهزة")}
+  let h;if(t){OUT=sp(t);h=OUT.map((_,i)=>"اليوم "+(i+1))}else{const p=localPlan();OUT=p.a;h=p.h}
+  busy(b,0);$("#out").innerHTML=cards(OUT,"",h)}
+
+function pri(){return nt()+'<div class="g2">'+[["c","تكلفة الوحدة"],["p","سعر البيع"],["o","مصاريف أخرى للوحدة"],["f","مصاريف ثابتة شهرية"]].map(x=>'<div><label for="'+x[0]+'">'+x[1]+'</label><input id="'+x[0]+'" type="number" inputmode="decimal" oninput="calc()"></div>').join("")+'</div><p class="hint" style="margin-top:6px">المصاريف الأخرى: توصيل وتغليف وإعلان لكل وحدة.</p><div class="c" id="res"></div><button class="b big" onclick="doAdv(this)">اسأل المستشار</button><div id="out"></div>'}
+const g=k=>num($("#"+k).value);
+function calc(){const c=g("c"),p=g("p"),o=g("o"),f=g("f"),u=p-c-o,m=p?u/p*100:0;
+  $("#res").innerHTML='<div class="kv"><div><span>ربح الوحدة</span><b class="'+(u<0?"neg":"")+'">'+fm(u)+'</b></div><div><span>الهامش</span><b>'+m.toFixed(1)+'%</b></div><div><span>نقطة التعادل</span><b>'+(f>0&&u>0?Math.ceil(f/u)+" وحدة/شهر":"—")+'</b></div><div><span>سعر لهامش 30%</span><b>'+(c+o>0?fm(Math.ceil((c+o)/.7*100)/100):"—")+'</b></div></div>'}
+function localAdv(c,p,o,f){const u=p-c-o,m=u/p*100,t=Math.ceil((c+o)/.7*100)/100;
+  if(u<=0)return"أنت تبيع بخسارة: كل وحدة تخسر "+fm(-u)+". أقل سعر يغطي التكلفة هو "+fm(c+o)+"، وللحصول على هامش 30% اجعل السعر "+fm(t)+" أو اخفض المصاريف.";
+  if(m<20)return"هامشك "+m.toFixed(1)+"% وهو منخفض. جرّب رفع السعر إلى "+fm(t)+" لهامش 30%، أو قدّم باقة تجمع صنفين لرفع قيمة الطلب."+(f>0?" تحتاج "+Math.ceil(f/u)+" وحدة شهرياً لتغطية الثابتة.":"");
+  return"هامشك "+m.toFixed(1)+"% وهو جيد."+(f>0?" تغطي مصاريفك الثابتة عند "+Math.ceil(f/u)+" وحدة شهرياً.":"")+" ركّز الآن على زيادة المبيعات بدل خفض السعر."}
+async function doAdv(b){const c=g("c"),p=g("p"),o=g("o"),f=g("f");if(!p||!c)return toast("أدخل التكلفة والسعر أولاً");
+  busy(b,1);let t=null;
+  try{t=await ai("حلّل أرقام التسعير وأعطِ 3 نصائح عملية قصيرة ومحددة بالأرقام، دون وعود بنتائج","التكلفة "+c+"، السعر "+p+"، مصاريف أخرى للوحدة "+o+"، مصاريف ثابتة شهرية "+f)}catch(e){toast("تعذر الاتصال بالذكاء الاصطناعي، عُرضت نصيحة جاهزة")}
+  busy(b,0);$("#out").innerHTML='<div class="c"><p>'+esc(t||localAdv(c,p,o,f))+'</p></div>'}
+
+function deb(){
+  const t=S.db.reduce((a,x)=>a+num(x.a),0),L=S.db.map((x,i)=>[x,i]).sort((a,b)=>num(b[0].a)-num(a[0].a));
+  return '<div class="c tot"><span>إجمالي المستحق</span><b>'+fm(t)+'</b></div><div class="c"><div class="g2"><input id="dn" placeholder="اسم العميل" aria-label="اسم العميل"><input id="dp" placeholder="رقم واتساب" inputmode="tel" aria-label="رقم واتساب"></div><input id="da" type="number" inputmode="decimal" placeholder="المبلغ" aria-label="المبلغ" style="margin-top:10px"><button class="b" onclick="addD()">إضافة</button></div>'+
+  (L.length?L.map(([x,i])=>'<div class="c"><div class="rw"><b>'+esc(x.n)+'</b><b>'+fm(num(x.a))+'</b></div><div class="ac"><button onclick="remind('+i+')">اكتب تذكيراً</button><button onclick="payD('+i+')">تسجيل سداد</button></div></div>').join(""):'<p class="em">لا توجد ديون مسجلة. أضف عميلاً أو استورد قائمتك من الإعدادات.</p>')}
+function addD(){const n=$("#dn").value.trim(),a=num($("#da").value);if(!n||a<=0)return toast("اكتب اسم العميل ومبلغاً صحيحاً");S.db.push({n,ph:$("#dp").value.trim(),a});sv();render()}
+function payD(i){const x=S.db[i],v=num(prompt("المبلغ المسدّد من "+x.n,x.a));if(v<=0)return;x.a=num(x.a)-v;if(x.a<=0)S.db.splice(i,1);sv();render()}
+async function remind(i){
+  const x=S.db[i];toast("جارٍ كتابة التذكير…");let t=null;
+  try{t=await ai("اكتب رسالة تذكير بسداد مبلغ مستحق: لطيفة وقصيرة ومحترمة، بلا تهديد، وتطلب تحديد موعد للسداد","العميل: "+x.n+"، المبلغ المستحق: "+x.a+(S.cur?" "+S.cur:""))}catch(e){toast("تعذر الاتصال بالذكاء الاصطناعي، عُرض تذكير جاهز")}
+  sheet(t||"السلام عليكم "+x.n+" 🌷\nتذكير ودّي من "+(S.n||"المتجر")+" بوجود مبلغ مستحق قدره "+fm(num(x.a))+". نشكر لك تعاملك، ويسعدنا أن تخبرنا بالموعد المناسب للسداد.",x.ph)}
+function sheet(t,ph){$("#sh").innerHTML='<div class="sw" onclick="$(\'#sh\').hidden=true"></div><div class="sb"><textarea id="st" rows="6">'+esc(t)+'</textarea><div class="ac"><button class="b" onclick="cp($(\'#st\').value)">نسخ</button><button class="b" onclick="wa(\''+dg(ph)+'\',$(\'#st\').value)">إرسال واتساب</button></div></div>';$("#sh").hidden=false}
+
+const OS=["جديد","قيد التجهيز","في الطريق","تم التسليم"];
+function ord(){
+  const L=S.od.map((x,i)=>[x,i]).sort((a,b)=>(a[0].s>2)-(b[0].s>2));
+  return '<div class="c"><div class="g2"><input id="on" placeholder="اسم العميل" aria-label="اسم العميل"><input id="op" placeholder="رقم واتساب" inputmode="tel" aria-label="رقم واتساب"></div><input id="od" placeholder="تفاصيل الطلب" aria-label="تفاصيل الطلب" style="margin-top:10px"><button class="b" onclick="addO()">إضافة طلب</button></div>'+
+  (L.length?L.map(([x,i])=>'<div class="c"><div class="rw"><b>'+esc(x.n)+'</b><span class="tag">'+OS[x.s]+'</span></div><p>'+esc(x.d)+'</p><div class="ac">'+(x.s<3?'<button onclick="nextO('+i+')">الحالة التالية</button>':'')+'<button onclick="tellO('+i+')">أبلغ العميل</button><button onclick="delO('+i+')">حذف</button></div></div>').join(""):'<p class="em">لا توجد طلبات. أضف أول طلب يصلك عبر واتساب.</p>')}
+function addO(){const n=$("#on").value.trim();if(!n)return toast("اكتب اسم العميل");S.od.unshift({n,ph:$("#op").value.trim(),d:$("#od").value.trim(),s:0});sv();render()}
+function nextO(i){if(S.od[i].s<3){S.od[i].s++;sv();render()}}
+function tellO(i){const x=S.od[i];wa(x.ph,"مرحباً "+x.n+"، حالة طلبك من "+(S.n||"المتجر")+": "+OS[x.s]+".")}
+function delO(i){if(confirm("حذف هذا الطلب؟")){S.od.splice(i,1);sv();render()}}
+
+function set(){
+  const f=(k,l,ph,ty)=>'<label for="s'+k+'">'+l+'</label><input id="s'+k+'" type="'+(ty||"text")+'" value="'+esc(S[k])+'" placeholder="'+(ph||"")+'" oninput="S[\''+k+'\']=this.value.trim();sv()">';
+  return '<div class="c"><h4>بيانات المتجر</h4>'+f("n","اسم المتجر")+f("ph","رقم واتساب المتجر","","tel")+f("tp","نوع النشاط","مثال: بقالة، عطور، ملابس")+f("cur","العملة","مثال: د.ل")+'<label for="sdia">لغة الردود</label><select id="sdia" onchange="S.dia=this.value;sv()">'+["عربية مبسطة","لهجة محلية بسيطة","فصحى رسمية"].map(x=>'<option'+(x==S.dia?" selected":"")+'>'+x+'</option>').join("")+'</select></div>'+
+  '<div class="c"><h4>استيراد من نظامك الحالي</h4><p class="hint">صدّر ملف CSV من نظام المتجر، وسيستبدل القائمة الحالية.</p><p class="hint">الأصناف: الاسم، التكلفة، السعر، الكمية، حد الطلب</p><label class="b gh">استيراد الأصناف<input type="file" accept=".csv,.txt" hidden onchange="imp(this,\'it\')"></label> <span class="hint">'+S.it.length+' صنف</span><p class="hint" style="margin-top:12px">الديون: الاسم، الرقم، المبلغ</p><label class="b gh">استيراد الديون<input type="file" accept=".csv,.txt" hidden onchange="imp(this,\'db\')"></label> <span class="hint">'+S.db.length+' عميل</span></div>'+
+  '<div class="c"><h4>الذكاء الاصطناعي</h4><p class="hint">ضع رابط الخدمة التي زوّدك بها مزوّد التطبيق. اتركه فارغاً للوضع التجريبي.</p>'+f("ep","رابط الخدمة","https://","url")+f("tk","رمز الاشتراك","","password")+'</div>'+
+  '<div class="c"><h4>نسخة احتياطية</h4><p class="hint">بياناتك محفوظة في هذا الجهاز فقط. خذ نسخة بين وقت وآخر.</p><button class="b gh" onclick="bak()">حفظ نسخة احتياطية</button> <label class="b gh">استعادة نسخة<input type="file" accept=".json" hidden onchange="rst(this)"></label></div>'}
+function imp(inp,k){const fl=inp.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{
+  const R=String(r.result).replace(/^\ufeff/,"").split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(x=>x.trim())).filter(x=>x[0]);
+  if(k=="it")S.it=R.filter(x=>x.length>2&&/\d/.test(x[2])).map(x=>({n:x[0],c:num(x[1]),p:num(x[2]),q:num(x[3]),mq:num(x[4])}));
+  else S.db=R.filter(x=>num(x[2])>0).map(x=>({n:x[0],ph:x[1],a:num(x[2])}));
+  sv();render();toast("تم الاستيراد")};r.readAsText(fl)}
+function bak(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="business-support-backup.json";a.click()}
+function rst(inp){const fl=inp.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign({},D,JSON.parse(r.result));sv();render();toast("تمت الاستعادة")}catch(e){toast("الملف غير صالح")}};r.readAsText(fl)}
+
+const V={"":home,replies:rep,content:cont,price:pri,debts:deb,orders:ord,settings:set};
+function render(){
+  let k=location.hash.replace(/^#\/?/,"");if(!V[k])k="";
+  $("#v").innerHTML=V[k]();$("#bk").hidden=!k;$("#ttl").textContent=TL[k];
+  document.title=(k?TL[k]+" — ":"")+(S.n||"Business Support");
+  if(k=="price")calc();window.scrollTo(0,0)}
+addEventListener("hashchange",render);render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
